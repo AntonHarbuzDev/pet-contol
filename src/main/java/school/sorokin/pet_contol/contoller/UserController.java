@@ -1,5 +1,6 @@
 package school.sorokin.pet_contol.contoller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,7 +28,7 @@ public class UserController {
     }
 
     @PostMapping
-    public ResponseEntity<User> create(@RequestBody UserDto userDto) {
+    public ResponseEntity<User> create(@RequestBody @Valid UserDto userDto) {
         User createdUser = userService.create(userDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(createdUser);
     }
@@ -43,7 +44,7 @@ public class UserController {
     }
 
     @PutMapping()
-    public ResponseEntity<User> update(@RequestBody UserDto userDto) {
+    public ResponseEntity<User> update(@RequestBody @Valid UserDto userDto) {
         User user = userService.update(userDto);
         return ResponseEntity.ok().body(user);
     }

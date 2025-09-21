@@ -12,6 +12,9 @@ public class User {
     private Integer age;
     private List<Pet> pets;
 
+    public User() {
+    }
+
     public User(Long id, String name, String email, Integer age, List<Pet> pets) {
         this.id = id;
         this.name = name;

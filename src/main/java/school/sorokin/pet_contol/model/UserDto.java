@@ -12,10 +12,10 @@ public class UserDto {
 
     private Long id;
 
-    @NotBlank
+    @NotBlank(message = "Name must not be empty")
     private String name;
 
-    @Email
+    @Email(message = "You must enter a valid email")
     private String email;
 
     @Min(value = 0, message = "Age must be greater than 0")

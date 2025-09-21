@@ -8,6 +8,9 @@ public class Pet {
     private String name;
     private Long userId;
 
+    public Pet() {
+    }
+
     public Pet(Long id, String name, Long userId) {
         this.id = id;
         this.name = name;

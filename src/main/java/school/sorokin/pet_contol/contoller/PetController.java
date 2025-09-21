@@ -1,5 +1,6 @@
 package school.sorokin.pet_contol.contoller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -27,7 +28,7 @@ public class PetController {
     }
 
     @PostMapping
-    public ResponseEntity<Pet> create(@RequestBody PetDto petDto) {
+    public ResponseEntity<Pet> create(@RequestBody @Valid PetDto petDto) {
         Pet pet = petService.create(petDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(pet);
     }
@@ -43,7 +44,7 @@ public class PetController {
     }
 
     @PutMapping()
-    public ResponseEntity<Pet> update(@RequestBody PetDto petDto) {
+    public ResponseEntity<Pet> update(@RequestBody @Valid PetDto petDto) {
         Pet pet = petService.update(petDto);
         return ResponseEntity.ok().body(pet);
     }

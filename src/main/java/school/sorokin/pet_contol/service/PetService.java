@@ -31,7 +31,8 @@ public class PetService {
     }
 
     public Pet getById(Long id) {
-        Optional<Pet> pet = userService.getAll().stream().flatMap(u -> u.getPets().stream()).filter(p -> p.getId().equals(id)).findFirst();
+        Optional<Pet> pet = userService.getAll().stream().flatMap(u -> u.getPets().stream())
+                .filter(p -> p.getId().equals(id)).findFirst();
         return pet.orElseThrow(() -> new NoSuchElementException("Pet with id = " + id + " no found."));
     }
 
